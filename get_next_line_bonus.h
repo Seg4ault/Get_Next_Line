@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:40:41 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/03 08:06:30 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/04 15:18:42 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@
 # endif
 
 # ifndef FD_MAX_OPEN
-#  define FD_MAX 1024
+#  define FD_MAX_MAX 1024
 # elif FD_MAX_OPEN > 1024
 #  undef FD_MAX
 #  define FD_MAX 1024
