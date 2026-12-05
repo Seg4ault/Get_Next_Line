@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:39:11 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/03 08:06:49 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/05 02:05:15 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ char	*get_next_line_bonus(int fd)
 {
 	static char	*left_over[FD_MAX_OPEN];
 
-	if (fd < 0 || BUFFER_SIZE < 0)
+	if (fd < 0 || BUFFER_SIZE < 0 || FD_MAX_OPEN == 0)
 		return (NULL);
 	reader(&left_over[fd], fd);
 	if (!left_over)

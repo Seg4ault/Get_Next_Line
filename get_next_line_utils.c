@@ -6,16 +6,18 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 17:37:33 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/01 17:03:17 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/05 01:29:32 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t	ft_strlen(char const *str)
+static size_t	ft_strlen(char const *str)
 {
 	size_t	i;
 
+	if (!str)
+		return (0);
 	i = 0;
 	while (*(str + i))
 		i++;
