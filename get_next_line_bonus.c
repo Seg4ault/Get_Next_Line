@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:39:11 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/05 02:05:15 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/06 10:08:52 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ static int	reader(char **left_over, int fd)
 	return (free(temporary), 1);
 }
 
-char	*get_next_line_bonus(int fd)
+char	*get_next_line(int fd)
 {
 	static char	*left_over[FD_MAX_OPEN];
 
