@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 14:46:50 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/05 01:29:30 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/05 19:28:06 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,6 @@
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
-# elif BUFFER_SIZE > 0x7fff000
-#  undef BUFFER_SIZE
-#  define BUFFER_SIZE 0x7ffff000
 # endif
 
 char	*ft_strchr(const char *str, int c);

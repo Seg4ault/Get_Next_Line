@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:40:41 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/05 02:08:22 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/06 10:09:54 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,6 @@
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
-# elif BUFFER_SIZE > 0x7fff000
-#  undef BUFFER_SIZE
-#  define BUFFER_SIZE 0x7ffff000
 # endif
 
 # ifndef FD_MAX_OPEN
