@@ -35,7 +35,7 @@ static char	*extractor(char **left_over)
 	return (buffer);
 }
 
-void	init(char **ptr)
+static void	init(char **ptr)
 {
 	int	i;
 

@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:40:41 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/06 10:09:54 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/06 16:44:10 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,6 @@ size_t	ft_strlen(const char *str);
 char	*ft_strjoin(char const *s1, char const *s2);
 char	*ft_strdup(const char *s);
 size_t	ft_strlcpy(char *dest, const char *src, size_t size);
-char	*get_next_line_bonus(int fd);
+char	*get_next_line(int fd);
 
 #endif
