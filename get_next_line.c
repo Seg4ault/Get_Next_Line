@@ -16,7 +16,7 @@ static char	*extractor(char **left_over)
 {
 	char	*buffer;
 	char	*cache;
-	size_t		i;
+	size_t	i;
 
 	i = 0;
 	while (*(*left_over + i) && *(*left_over + i) != '\n')

@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:39:11 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/09 12:53:56 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:55:43 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static char	*extractor(char **left_over)
 {
 	char	*buffer;
 	char	*cache;
-	size_t		i;
+	size_t	i;
 
 	i = 0;
 	while (*(*left_over + i) && *(*left_over + i) != '\n')
