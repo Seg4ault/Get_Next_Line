@@ -1,6 +1,0 @@
-.gitignore
-a.out
-*.o
-*.swp
-*.txt
-main.c
