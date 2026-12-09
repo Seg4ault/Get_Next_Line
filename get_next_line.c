@@ -25,13 +25,15 @@ static char	*extractor(char **left_over)
 		i++;
 	buffer = malloc(i + 1);
 	if (!buffer)
-		return (NULL);
+		return (free(*left_over), *left_over = NULL, NULL);
 	ft_strlcpy(buffer, *left_over, i + 1);
 	if (*(*left_over + i) == '\0')
 		return (free(*left_over), *left_over = NULL, buffer);
 	cache = *left_over;
 	*left_over = ft_strdup(cache + i);
 	free(cache);
+	if (!*left_over)
+		return (free(buffer), NULL);
 	return (buffer);
 }
 
