@@ -6,13 +6,13 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:09:38 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/09 15:09:40 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:17:11 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-size_t	ft_strlen(char const *str)
+static size_t	ft_strlen(char const *str)
 {
 	size_t	i;
 

@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:39:11 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/09 12:55:43 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:18:46 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ static int	reader(char **left_over, int fd)
 
 char	*get_next_line(int fd)
 {
-	static char	*left_over[FD_MAX_OPEN];
+	static char	*left_over[FD_OPEN];
 
 	if (fd < 0 || BUFFER_SIZE < 0 || FD_MAX_OPEN == 0)
 		return (NULL);

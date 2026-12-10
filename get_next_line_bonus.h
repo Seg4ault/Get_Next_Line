@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:40:41 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/09 17:25:15 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:18:47 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,15 +20,11 @@
 #  define BUFFER_SIZE 42
 # endif
 
-# ifndef FD_MAX_OPEN
-#  define FD_MAX_OPEN 1024
-# elif FD_MAX_OPEN < 0
-#  undef FD_MAX_OPEN
-#  define FD_MAX_OPEN 0 
+# ifndef FD_OPEN
+#  define FD_OPEN 1024
 # endif
 
 char	*ft_strchr(const char *str, int c);
-size_t	ft_strlen(const char *str);
 char	*ft_strjoin(char const *s1, char const *s2);
 char	*ft_strdup(const char *s);
 size_t	ft_strlcpy(char *dest, const char *src, size_t size);
