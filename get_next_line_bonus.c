@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:39:11 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/10 18:33:47 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/10 18:37:37 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ static char	*extractor(char **left_over)
 	return (buffer);
 }
 
-void	init(char **ptr)
+static void	init(char **ptr)
 {
 	size_t	i;
 
