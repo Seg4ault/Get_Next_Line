@@ -6,11 +6,19 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:39:11 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/10 18:37:37 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/11 22:10:19 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
+
+static void *free_all(char **str1, char **str2)
+{
+	free(*str1);
+	free(*str2);
+	*str1 = NULL;
+	return (NULL);
+}
 
 static char	*extractor(char **left_over)
 {
@@ -25,28 +33,22 @@ static char	*extractor(char **left_over)
 		i++;
 	buffer = malloc(i + 1);
 	if (!buffer)
-		return (NULL);
+		return (free_all(left_over, NULL));
 	ft_strlcpy(buffer, *left_over, i + 1);
 	if (*(*left_over + i) == '\0')
-		return (free(*left_over), *left_over = NULL, buffer);
+	{
+		free_all(left_over, NULL);
+		return (buffer);
+	}
 	cache = *left_over;
 	*left_over = ft_strdup(cache + i);
 	free(cache);
 	if (!*left_over)
-		return (free(buffer), NULL);
+		return (free_all(NULL, &buffer));
 	return (buffer);
 }
 
-static void	init(char **ptr)
-{
-	size_t	i;
-
-	i = (size_t)BUFFER_SIZE + 1;
-	while (i >= 1)
-		(*ptr)[--i] = '\0';
-}
-
-static int	append(char **left_over, char *temporary)
+static void	*append(char **left_over, char *temporary)
 {
 	char	*cache;
 
@@ -58,10 +60,10 @@ static int	append(char **left_over, char *temporary)
 		*left_over = ft_strjoin(*left_over, temporary);
 		free(cache);
 	}
-	return (!!*left_over);
+	return (*left_over);
 }
 
-static int	reader(char **left_over, int fd)
+static void	*reader(char **left_over, int fd)
 {
 	char	*temporary;
 	ssize_t	bytes_read;
@@ -69,29 +71,29 @@ static int	reader(char **left_over, int fd)
 	temporary = malloc((size_t)BUFFER_SIZE + 1);
 	if (!temporary)
 		return (0);
-	init(&temporary);
+	*temporary = '\0';
 	while (!ft_strchr(*left_over, '\n'))
 	{
 		bytes_read = read(fd, temporary, BUFFER_SIZE);
 		if (!bytes_read)
 			break ;
 		if (bytes_read < 0)
-			return (free(temporary), free(*left_over), *left_over = NULL, 0);
+			return (free_all(left_over, &temporary));
 		temporary[bytes_read] = '\0';
 		if (!append(left_over, temporary))
-			return (free(temporary), free(*left_over), 0);
+			return (free_all(left_over, &temporary));
 	}
-	return (free(temporary), 1);
+	return (free_all(NULL, &temporary));
 }
 
 char	*get_next_line(int fd)
 {
 	static char	*left_over[FD_OPEN];
 
-	if (fd < 0 || BUFFER_SIZE < 0 || FD_OPEN == 0)
+	if (fd < 0 || BUFFER_SIZE < 0)
 		return (NULL);
-	reader(&left_over[fd], fd);
-	if (!left_over[fd])
+	reader(&left_over, fd);
+	if (!left_over)
 		return (NULL);
-	return (extractor(&left_over[fd]));
+	return (extractor(&left_over));
 }
