@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:09:38 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/10 18:17:11 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/12 00:09:01 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,6 @@ char	*ft_strchr(const char *str, int c)
 		if ((unsigned char)*str++ == (unsigned char) c)
 			return ((char *)(--str));
 	}
-	if ((unsigned char) c == '\0')
-		return ((char *) str);
 	return (NULL);
 }
 
@@ -59,6 +57,8 @@ char	*ft_strdup(const char *s)
 {
 	char	*str;
 
+	if (!s)
+		return (NULL);
 	str = malloc(ft_strlen(s) + 1);
 	if (!str)
 		return (NULL);

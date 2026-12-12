@@ -12,11 +12,15 @@
 
 #include "get_next_line.h"
 
-static void *free_all(char **str1, char **str2)
+static void	*free_all(char **str1, char **str2)
 {
-	free(*str1);
-	free(*str2);
-	*str1 = NULL;
+	if (str1)
+	{
+		free(*str1);
+		*str1 = NULL;
+	}
+	else if (str2)
+		free(*str2);
 	return (NULL);
 }
 
@@ -70,7 +74,7 @@ static void	*reader(char **left_over, int fd)
 
 	temporary = malloc((size_t)BUFFER_SIZE + 1);
 	if (!temporary)
-		return (0);
+		return (NULL);
 	*temporary = '\0';
 	while (!ft_strchr(*left_over, '\n'))
 	{

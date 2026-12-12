@@ -6,17 +6,21 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:39:11 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/11 22:10:19 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/11 23:35:08 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
 
-static void *free_all(char **str1, char **str2)
+static void	*free_all(char **str1, char **str2)
 {
-	free(*str1);
-	free(*str2);
-	*str1 = NULL;
+	if (str1)
+	{
+		free(*str1);
+		*str1 = NULL;
+	}
+	else if (str2)
+		free(*str2);
 	return (NULL);
 }
 
@@ -92,8 +96,8 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE < 0)
 		return (NULL);
-	reader(&left_over, fd);
-	if (!left_over)
+	reader(&left_over[fd], fd);
+	if (!left_over[fd])
 		return (NULL);
-	return (extractor(&left_over));
+	return (extractor(&left_over[fd]));
 }
