@@ -19,7 +19,7 @@ static void	*free_all(char **str1, char **str2)
 		free(*str1);
 		*str1 = NULL;
 	}
-	else if (str2)
+	if (str2)
 		free(*str2);
 	return (NULL);
 }

@@ -6,7 +6,7 @@
 /*   By: men-naim <men-naim@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 07:39:11 by men-naim          #+#    #+#             */
-/*   Updated: 2026/12/11 23:35:08 by men-naim         ###   ########.fr       */
+/*   Updated: 2026/12/13 14:27:59 by men-naim         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	*free_all(char **str1, char **str2)
 		free(*str1);
 		*str1 = NULL;
 	}
-	else if (str2)
+	if (str2)
 		free(*str2);
 	return (NULL);
 }
